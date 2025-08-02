@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Recommender</title>
+  <style>
+    body {
+      background: #121212;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #4ecbff;
+      margin-bottom: 10px;
+    }
+
+    form {
+      margin-top: 30px;
+    }
+
+    input[type="text"] {
+      padding: 12px;
+      width: 300px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      background-color: #1f1f1f;
+      color: white;
+    }
+
+    button {
+      padding: 12px 20px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      background-color: #4ecbff;
+      color: #000;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #3abde0;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin-top: 30px;
+    }
+
+    li {
+      background-color: #1f1f1f;
+      margin: 10px auto;
+      padding: 12px 20px;
+      border-radius: 8px;
+      width: 60%;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 20px;
+      color: #4ecbff;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎬 Movie Recommender</h1>
+  <p>Enter a movie name to get similar movie suggestions:</p>
+
+  <form method="POST" action="/recommend">
+    <input type="text" name="movie_name" placeholder="e.g., Inception" required>
+    <button type="submit">Recommend</button>
+  </form>
+
+  {% if movie_name %}
+    <h2>Recommendations for: {{ movie_name }}</h2>
+    {% if recommendations %}
+      <ul>
+        {% for movie in recommendations %}
+          <li>{{ movie }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No similar movies found.</p>
+    {% endif %}
+    <a href="/" class="back-link">🔙 Try another movie</a>
+  {% endif %}
+
+</body>
+</html>
